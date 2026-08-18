@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #ffd6e3, transparent 40%),
+        radial-gradient(circle at bottom right, #ff9fbc, transparent 40%),
+        linear-gradient(135deg, #ffb6c9, #ff8fab);
+
+    overflow: hidden;
+}
+
+/* Kartu */
+
+.card {
+    width: min(90%, 500px);
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.38);
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 60px rgba(180, 40, 90, 0.25);
+
+    animation: munculCard 1s ease;
+}
+
+@keyframes munculCard {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Stiker */
+
+.sticker {
+    font-size: 90px;
+
+    margin-bottom: 15px;
+
+    animation: melayang 2s ease-in-out infinite;
+}
+
+@keyframes melayang {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+/* Judul */
+
+h1 {
+    min-height: 45px;
+
+    margin: 10px 0;
+
+    font-size: clamp(28px, 7vw, 40px);
+
+    color: #c92f63;
+}
+
+/* Pesan */
+
+#message {
+    font-size: 17px;
+
+    color: #81344f;
+
+    min-height: 25px;
+}
+
+/* Tombol */
+
+.buttons {
+    margin-top: 30px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+}
+
+button {
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 15px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff477e;
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(255, 71, 126, 0.3);
+}
+
+#noBtn {
+    background: white;
+
+    color: #e8326b;
+
+    box-shadow:
+        0 8px 20px rgba(255,255,255,0.5);
+}
+
+button:hover {
+    filter: brightness(1.05);
+}
+
+.hint {
+    margin-top: 25px;
+
+    font-size: 12px;
+
+    color: rgba(120, 50, 80, 0.6);
+}
+
+/* HATI */
+
+.heart {
+    position: fixed;
+
+    bottom: -40px;
+
+    pointer-events: none;
+
+    animation: naik 5s linear forwards;
+
+    z-index: -1;
+}
+
+@keyframes naik {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-115vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 500px) {
+
+    .card {
+        padding: 35px 18px;
+    }
+
+    .sticker {
+        font-size: 75px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+}
